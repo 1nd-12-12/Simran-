@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070708">
+<meta name="description" content="AFTER DARK — a midnight confession for Simran.">
+<title>AFTER DARK | SIMRAN</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#070708;--panel:#111114;--ink:#f2eef0;--muted:#a7a0a5;--red:#e21b3c;--silver:#c9cbd2;--line:rgba(255,255,255,.13);--glow:rgba(226,27,60,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;transition:background .45s}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 78% 16%,rgba(122,0,27,.25),transparent 40%),radial-gradient(ellipse at 10% 80%,rgba(150,155,170,.08),transparent 35%),#070708}
+body.redmode{--red:#ff2548;--glow:rgba(255,25,65,.36)}
+body.silver{--red:#c7ccd8;--glow:rgba(200,207,225,.22)}
+body.silver:before{background:radial-gradient(ellipse at 78% 16%,rgba(170,180,200,.16),transparent 40%),#08090c}
+body.heat{--red:#ff3a20;--glow:rgba(255,50,20,.34)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1100px,calc(100% - 38px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
+.logo{font-size:12px;letter-spacing:.34em;font-weight:700}.logo b{color:var(--red);font-weight:700}
+.links{display:flex;gap:25px;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.links a:hover{color:var(--red)}
+.controls{display:flex;gap:7px}.toggle{border:1px solid var(--line);background:#111114;color:var(--ink);padding:9px 11px;border-radius:30px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;transition:.25s}.toggle.active,.toggle:hover{border-color:var(--red);color:var(--red);box-shadow:0 0 18px var(--glow)}
+.hero{min-height:680px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:25px;padding:70px 0 80px}
+.kicker{font-size:9px;letter-spacing:.34em;color:var(--red);text-transform:uppercase}.kicker:before{content:"";display:inline-block;width:30px;height:1px;background:var(--red);vertical-align:middle;margin-right:12px}
+h1{font:500 clamp(75px,12vw,142px)/.76 'Cormorant Garamond',serif;letter-spacing:-.055em;margin:28px 0 22px}h1 span{display:block;color:var(--red);font-style:italic;margin-left:14%}
+.lead{max-width:490px;color:var(--muted);font-size:13px;line-height:2}.lead strong{color:var(--ink);font-weight:500}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.btn{padding:14px 19px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:9px;letter-spacing:.18em;text-transform:uppercase;transition:.3s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px var(--glow)}.btn.outline{background:transparent;color:var(--ink);border-color:var(--line)}.btn.outline:hover{border-color:var(--red);color:var(--red)}
+.visual{height:450px;display:grid;place-items:center;position:relative}.halo{position:absolute;width:min(390px,90%);aspect-ratio:1;border:1px solid rgba(255,255,255,.16);border-radius:50%;animation:rotate 35s linear infinite}.halo:before,.halo:after{content:"";position:absolute;inset:27px;border:1px solid rgba(220,20,55,.35);border-radius:50%;transform:rotateX(68deg)}.halo:after{inset:60px;transform:rotateY(65deg)}@keyframes rotate{to{transform:rotate(360deg)}}
+.moon{width:min(275px,68vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#77737a 0,#302d34 20%,#111014 54%,#030304 72%);box-shadow:inset -22px -25px 45px #000,inset 8px 8px 30px #ffffff20,0 0 75px var(--glow);position:relative;overflow:hidden}.moon:after{content:"";position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 40%,#ffffff20 49%,transparent 57%);transform:translateX(-80%);animation:glint 7s ease-in-out infinite}@keyframes glint{50%{transform:translateX(80%)}}
+.visual small{position:absolute;bottom:20px;right:3%;font:italic 20px 'Cormorant Garamond',serif;color:var(--silver)}
+.ticker{overflow:hidden;border-block:1px solid var(--line);padding:15px 0;color:var(--silver);font:italic 21px 'Cormorant Garamond',serif;letter-spacing:.17em;white-space:nowrap}.ticker div{width:max-content;animation:slide 30s linear infinite}.ticker i{color:var(--red);font-style:normal;margin:0 32px}@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:95px 0}.heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}.heading h2{font:500 clamp(42px,7vw,72px)/.92 'Cormorant Garamond',serif;margin:12px 0 0}.heading p{max-width:330px;color:var(--muted);font-size:12px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0d,#ffffff03);padding:25px;min-height:230px;position:relative;transition:.3s}.tile:hover{transform:translateY(-6px);border-color:#e21b3c88;box-shadow:0 18px 45px #0008}.tile small{font-size:9px;color:var(--red);letter-spacing:.2em}.tile h3{font:500 32px 'Cormorant Garamond',serif;margin:36px 0 10px}.tile p{font-size:12px;color:var(--muted);line-height:1.9;margin:0}
+.confession{padding:75px 22px;text-align:center;border-block:1px solid var(--line);background:radial-gradient(ellipse,rgba(120,0,25,.16),transparent 68%)}.confession blockquote{max-width:850px;margin:auto;font:italic 500 clamp(32px,5.8vw,62px)/1.13 'Cormorant Garamond',serif}.confession blockquote span{color:var(--red)}.confession p{font-size:9px;letter-spacing:.26em;color:var(--muted);margin-top:26px}
+.letter{max-width:760px;margin:auto;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0a,#ffffff02);padding:clamp(25px,6vw,55px);position:relative}.letter:before{content:"A PRIVATE CONFESSION / 11:11";position:absolute;top:-8px;left:22px;background:var(--bg);padding:0 10px;color:var(--red);font-size:8px;letter-spacing:.2em}.letter h2{font:500 clamp(42px,7vw,70px)/.95 'Cormorant Garamond',serif;margin:5px 0 25px}.letter p{color:#c1b9be;font:400 15px/2 'Cormorant Garamond',serif}.letter p strong{color:#fff;font-weight:600}.signature{font:italic 27px 'Cormorant Garamond',serif;color:var(--red);text-align:right;margin-top:28px}
+.secret{text-align:center}.secret h2{font:500 clamp(48px,8vw,82px)/.9 'Cormorant Garamond',serif;margin:15px 0}.secret>p{color:var(--muted);font-size:12px;line-height:1.8}.reveal{display:none;max-width:600px;margin:25px auto 0;padding:25px;border:1px solid var(--red);background:#76001920;box-shadow:0 0 40px var(--glow);font:italic 26px/1.4 'Cormorant Garamond',serif}.reveal.show{display:block;animation:appear .65s ease}@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:9px;letter-spacing:.16em}.foot{display:flex;justify-content:space-between;gap:15px}
+#dust{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.dust{position:absolute;width:2px;height:2px;background:var(--red);border-radius:50%;opacity:.35;animation:rise linear infinite}@keyframes rise{to{transform:translateY(-110vh)}}
+@media(max-width:740px){.wrap{width:calc(100% - 30px)}nav{height:auto;padding:14px 0;flex-wrap:wrap;gap:13px}.links{order:3;width:100%;justify-content:center;gap:22px;font-size:9px}.controls{margin-left:auto;gap:5px}.toggle{padding:8px;font-size:8px}.hero{grid-template-columns:1fr;padding:65px 0 50px;min-height:0}.hero h1{font-size:clamp(82px,22vw,125px)}.visual{height:340px}.halo{width:295px}.moon{width:220px}.heading{display:block}.heading p{margin-top:17px}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}section{padding:72px 0}.foot{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="dust"></div>
+<div class="wrap">
+<nav>
+<a class="logo" href="#">AFTER <b>／</b> DARK</a>
+<div class="links"><a href="#mood">The mood</a><a href="#letter">For Simran</a><a href="#secret">Secret</a></div>
+<div class="controls">
+<button class="toggle" id="redBtn" aria-pressed="false">♥ Red</button>
+<button class="toggle" id="silverBtn" aria-pressed="false">◇ Silver</button>
+<button class="toggle" id="nightBtn" aria-pressed="false">☾ Night</button>
+</div>
+</nav>
+<section class="hero">
+<div>
+<div class="kicker">Some feelings belong to midnight</div>
+<h1>AFTER <span>DARK.</span></h1>
+<p class="lead"><strong>Simran… kuch naam sirf zubaan par nahi aate, seedha khayalon mein utar jaate hain.</strong><br>Yeh kahani roshni ki nahi. Yeh un khamosh nazron, bechain raaton aur un ehsaason ki hai jo kehne se zyada mehsoos hote hain.</p>
+<div class="actions"><a class="btn" href="#letter">Read your midnight letter ↗</a><button class="btn outline" id="heartbeat">Feel the heartbeat</button></div>
+</div>
+<div class="visual"><div class="halo"></div><div class="moon" id="moon"></div><small>SIMRAN / AFTER HOURS</small></div>
+</section>
+</div>
+<div class="ticker"><div>KHAMOSHI <i>✦</i> KASHISH <i>✦</i> JUNOON <i>✦</i> RAAT <i>✦</i> KHAMOSHI <i>✦</i> KASHISH <i>✦</i> JUNOON <i>✦</i> RAAT <i>✦</i></div></div>
+<div class="wrap">
+<section id="mood">
+<div class="heading"><div><div class="kicker">The darker side of romance</div><h2>Not every desire<br>needs a name.</h2></div><p>Kuch ehsaas seedhe dil tak nahi jaate — pehle nazron mein theharte hain, phir neend chura lete hain.</p></div>
+<div class="grid">
+<article class="tile"><small>01 / THE SILENCE</small><h3>Khamoshiyan</h3><p>Raat ke sannate mein bhi kuch awaazein hoti hain. Tumhara naam unmein sabse gehra hai.</p></article>
+<article class="tile"><small>02 / THE PULL</small><h3>Kashish</h3><p>Na koi wada, na koi daawa. Bas ek ajeeb si kashish, jo door rehkar bhi paas kheench leti hai.</p></article>
+<article class="tile"><small>03 / THE FIRE</small><h3>Junoon</h3><p>Har roshni sukoon nahi deti. Kabhi-kabhi ek nazar poori raat ko bechain kar deti hai.</p></article>
+</div>
+</section>
+<section class="confession">
+<blockquote>“Tum ek khayal nahi, Simran…<br>tum woh <span>bechaini</span> ho jo achhi lagti hai.”</blockquote>
+<p>NOTHING LOUD. EVERYTHING INTENSE.</p>
+</section>
+<section id="letter">
+<div class="letter">
+<div class="kicker">A letter written after midnight</div>
+<h2>Dear Simran,</h2>
+<p>Raat jitni gehri hoti jaati hai, kuch khayal utne hi saaf sunai dene lagte hain. Aur un khayalon mein tumhara naam aksar bina dastak diye aa jaata hai.</p>
+<p>Mujhe nahi pata tumhe kabhi ehsaas hota hai ya nahi, lekin tumhari ek chhoti si muskurahat bhi kisi udaas shaam ka rang badal sakti hai. <strong>Tum mein kuch aisa hai jo samjhaya nahi ja sakta — bas mehsoos hota hai.</strong></p>
+<p>Yeh koi filmi wada nahi, na hi chand taaron ko tod laane ki baat. Bas itna sa sach hai: kuch log bheed mein milte hain, aur kuch khayalon mein reh jaate hain. Tum doosri tarah ki ho.</p>
+<p>Agar kabhi raat ke 11:11 par tum bina wajah muskura do, toh shayad kisi door jagah se koi tumhe yaad kar raha ho.</p>
+<div class="signature">— Someone lost in the after dark</div>
+</div>
+</section>
+<section class="secret" id="secret">
+<div class="kicker">Only if you want to know</div>
+<h2>One last <span style="color:var(--red)">secret.</span></h2>
+<p>Simran, kuch baatein sabke saamne nahi kahi jaati.<br>Tap below. Read it slowly.</p>
+<button class="btn" id="secretBtn">Unlock the confession ✦</button>
+<div class="reveal" id="reveal">“Agar khayalon ka koi ghar hota, toh shayad meri har raat ka pata tumhare naam se shuru hota.”</div>
+</section>
+</div>
+<footer><div class="wrap foot"><span>© <span id="year"></span> AFTER DARK</span><span>For Simran, under a thousand midnight skies</span><span>STAY MYSTERIOUS ✦</span></div></footer>
+<script>
+const body=document.body;
+const red=document.getElementById('redBtn'),silver=document.getElementById('silverBtn'),night=document.getElementById('nightBtn');
+function state(btn,on){btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on))}
+red.onclick=()=>{let on=!body.classList.contains('redmode');body.classList.toggle('redmode',on);if(on){body.classList.remove('silver','heat');state(silver,false);state(night,false)}state(red,on)};
+silver.onclick=()=>{let on=!body.classList.contains('silver');body.classList.toggle('silver',on);if(on){body.classList.remove('redmode','heat');state(red,false);state(night,false)}state(silver,on)};
+night.onclick=()=>{let on=!body.classList.contains('heat');body.classList.toggle('heat',on);if(on){body.classList.remove('silver','redmode');state(red,false);state(silver,false)}state(night,on)};
+document.getElementById('heartbeat').onclick=()=>document.getElementById('moon').animate([{transform:'scale(1)'},{transform:'scale(1.13)',filter:'brightness(1.6)'},{transform:'scale(1)'}],{duration:1000,easing:'ease-in-out'});
+document.getElementById('secretBtn').onclick=()=>{let r=document.getElementById('reveal');r.classList.toggle('show');document.getElementById('secretBtn').textContent=r.classList.contains('show')?'Close the secret ✦':'Unlock the confession ✦'};
+document.getElementById('year').textContent=new Date().getFullYear();
+const dust=document.getElementById('dust');for(let i=0;i<28;i++){let d=document.createElement('i');d.className='dust';d.style.left=Math.random()*100+'%';d.style.top=(Math.random()*100+30)+'%';d.style.animationDuration=(10+Math.random()*14)+'s';d.style.animationDelay=(-Math.random()*20)+'s';dust.appendChild(d)}
+</script>
+</body>
+</html>
